@@ -214,7 +214,10 @@ fn impl_for_named_struct(
         let field_ty = &field.ty;
 
         quote! {
-            #field_ident: caps[#field_name].parse::<#field_ty>().map_err(|err| err.to_string())?
+            #field_ident: caps[#field_name].parse::<#field_ty>().map_err(
+                #[allow(unreachable_code)]
+                |err| err.to_string(),
+            )?
         }
     });
 
@@ -256,7 +259,10 @@ fn impl_for_tuple_struct(
         let index = i + 1;
         let field_ty = &field.ty;
         quote! {
-            caps[#index].parse::<#field_ty>().map_err(|err| err.to_string())?
+            caps[#index].parse::<#field_ty>().map_err(
+                #[allow(unreachable_code)]
+                |err| err.to_string(),
+            )?
 
         }
     });
